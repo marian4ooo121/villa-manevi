@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Villa Manevi – Яворница (Петрич)</title>
+  <meta name="description" content="Villa Manevi – самостоятелна вила в с. Яворница (общ. Петрич) с басейн, двор, BBQ, камина и просторни помещения. Резервации: 087 872 2890." />
+  <meta property="og:title" content="Villa Manevi" />
+  <meta property="og:description" content="Вила с басейн, двор и планинска гледка – идеална за големи компании и празници." />
+  <meta property="og:type" content="website" />
+  <style>
+:root{
+  --bg0:#070a10;
+  --bg1:#0b1220;
+  --text:#eef2ff;
+  --muted: rgba(238,242,255,.78);
+  --card: rgba(255,255,255,.06);
+  --card2: rgba(255,255,255,.085);
+  --border: rgba(255,255,255,.11);
+  --border2: rgba(255,255,255,.18);
+  --shadow: 0 18px 60px rgba(0,0,0,.45);
+  --aqua: rgba(45,212,191,.95);
+  --gold: rgba(251,191,36,.95);
+  --blue: rgba(59,130,246,.95);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1100px 650px at 18% -10%, rgba(45,212,191,.16), transparent 60%),
+    radial-gradient(900px 600px at 88% 0%, rgba(251,191,36,.14), transparent 55%),
+    radial-gradient(900px 700px at 50% 110%, rgba(59,130,246,.10), transparent 55%),
+    linear-gradient(180deg, var(--bg0), var(--bg1) 40%, #070a12);
+}
+a{color:inherit;text-decoration:none}
+.container{max-width:1120px;margin:0 auto;padding:0 18px}
+p{line-height:1.7}
+.small{font-size:13px;color:var(--muted)}
+.muted{color:var(--muted)}
+
+.nav{
+  position:sticky;top:0;z-index:50;
+  background: rgba(7,11,20,.55);
+  backdrop-filter: blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:14px}
+.brand{font-weight:950;letter-spacing:.4px;display:flex;align-items:center;gap:10px}
+.brand:before{content:"";width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,var(--aqua),var(--gold));box-shadow:0 0 0 4px rgba(255,255,255,.06)}
+.nav__links{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nav__links a{opacity:.9}
+.nav__links a:hover{opacity:1}
+.iconlink{
+  font-weight:900;font-size:12px;
+  padding:8px 10px;border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;background: rgba(255,255,255,.06);
+}
+.iconlink:hover{background: rgba(255,255,255,.10)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:11px 16px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.10);
+  font-weight:900;cursor:pointer;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+.btn:hover{background: rgba(255,255,255,.14); transform: translateY(-1px)}
+.btn--ghost{background:transparent}
+.btn--primary{
+  border:1px solid rgba(255,255,255,.18);
+  background: linear-gradient(135deg, rgba(45,212,191,.18), rgba(251,191,36,.14));
+}
+.btn--soft{
+  background: rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+}
+
+.hero{padding:62px 0 28px}
+.hero__grid{display:grid;gap:22px;grid-template-columns:1.18fr .82fr;align-items:start}
+@media(max-width:900px){.hero__grid{grid-template-columns:1fr}}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 12px;border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;font-size:13px;background: rgba(255,255,255,.05);
+}
+.pill:before{content:"";width:8px;height:8px;border-radius:999px;background: rgba(16,185,129,.9);box-shadow:0 0 0 4px rgba(16,185,129,.12)}
+h1{font-size: clamp(36px, 4.2vw, 56px);margin:12px 0 10px;line-height:1.05;letter-spacing:-.8px}
+.lead{font-size:18px;max-width:62ch;color:var(--muted)}
+.hero__meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 12px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  font-weight:900;font-size:13px;color:rgba(238,242,255,.86);
+}
+.chip b{color:var(--text)}
+
+.hero__media{
+  display:grid;
+  gap:12px;
+}
+.hero__photo{
+  width:100%;aspect-ratio: 4/3;border-radius:24px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.04);
+  box-shadow: var(--shadow);
+  position:relative;
+}
+.hero__photo img{width:100%;height:100%;object-fit:cover;display:block;transform: scale(1.02)}
+.hero__photo:after{
+  content:"";
+  position:absolute;inset:0;
+  background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,.38));
+}
+.hero__photo .overlay{
+  position:absolute;left:14px;right:14px;bottom:14px;
+  display:flex;align-items:end;justify-content:space-between;gap:12px;
+}
+.hero__photo .overlay .mini{
+  padding:10px 12px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(7,11,20,.45);
+  backdrop-filter: blur(10px);
+}
+
+.thumbs{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:10px;
+}
+.thumbs button{
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  padding:0;border-radius:18px;overflow:hidden;
+  cursor:zoom-in;
+  box-shadow: 0 10px 30px rgba(0,0,0,.20);
+  transition: transform .12s ease, background .12s ease;
+}
+.thumbs button:hover{transform: translateY(-2px); background: rgba(255,255,255,.06)}
+.thumbs img{width:100%;height:96px;object-fit:cover;display:block}
+@media(max-width:900px){.thumbs img{height:92px}}
+
+.section{padding:56px 0}
+.section--alt{background: rgba(255,255,255,.03);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+h2{font-size:30px;margin:0 0 10px;letter-spacing:-.2px}
+h3{font-size:18px;margin:0 0 10px;opacity:.95}
+.max80{max-width:80ch}
+
+.cards{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin-top:14px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+.card{padding:16px;border-radius:22px;border:1px solid var(--border);background: var(--card);box-shadow: var(--shadow)}
+.card--soft{background: var(--card2)}
+.card .title{font-weight:950;margin-bottom:6px}
+.kv{display:grid;gap:12px;grid-template-columns:repeat(4,1fr);margin-top:16px}
+@media(max-width:900px){.kv{grid-template-columns:repeat(2,1fr)}}
+.kv .item{padding:12px 14px;border-radius:20px;border:1px solid var(--border);background: var(--card);box-shadow: 0 10px 30px rgba(0,0,0,.20)}
+.kv .item .n{font-weight:950;font-size:18px}
+.kv .item .t{font-size:13px;color:var(--muted)}
+
+.galleryTabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tab{
+  padding:9px 12px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  font-weight:900;font-size:13px;cursor:pointer;
+}
+.tab.active{border-color: rgba(255,255,255,.22); background: linear-gradient(135deg, rgba(45,212,191,.16), rgba(251,191,36,.12))}
+
+.grid{display:grid;gap:12px;grid-template-columns:repeat(4,1fr);margin-top:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+.gallery img{
+  width:100%;height:178px;object-fit:cover;
+  border-radius:20px;border:1px solid rgba(255,255,255,.10);
+  cursor:zoom-in;
+  transition: transform .14s ease, filter .14s ease;
+  filter:saturate(1.03) contrast(1.02);
+}
+.gallery img:hover{transform: translateY(-2px) scale(1.01)}
+@media(max-width:900px){.gallery img{height:168px}}
+
+.mapwrap{border:1px solid rgba(255,255,255,.10);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:rgba(255,255,255,.04);margin-top:14px}
+.mapwrap iframe{width:100%;height:380px;border:0;display:block}
+@media(max-width:900px){.mapwrap iframe{height:320px}}
+
+.faq{
+  display:grid;gap:12px;margin-top:14px;
+}
+details{
+  border:1px solid var(--border);
+  border-radius:22px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+}
+summary{
+  list-style:none;
+  cursor:pointer;
+  padding:16px 18px;
+  font-weight:950;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+summary::-webkit-details-marker{display:none}
+details[open] summary{border-bottom:1px solid rgba(255,255,255,.08)}
+details .answer{padding:0 18px 16px 18px;color:var(--muted);line-height:1.7}
+.chev{
+  width:34px;height:34px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center;
+  flex:0 0 auto;
+}
+details[open] .chev{transform: rotate(180deg)}
+
+.footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.08)}
+.footer .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+#lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.75);z-index:1000;padding:18px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:min(100%,1100px);max-height:90vh;border-radius:24px;border:1px solid rgba(255,255,255,.16);box-shadow: var(--shadow)}
+#lightbox .close{position:absolute;top:14px;right:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.10);color:var(--text);border-radius:14px;padding:10px 12px;cursor:pointer;font-weight:950}
+
+/* mobile sticky action bar */
+.actionbar{
+  position:fixed;left:14px;right:14px;bottom:14px;z-index:60;
+  display:none;gap:10px;
+}
+.actionbar a{flex:1}
+@media(max-width:900px){.actionbar{display:flex}}
+
+/* Reveal animations */
+.reveal{
+  opacity:0;
+  transform: translateY(12px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.in{opacity:1; transform: translateY(0)}
+  
+.hero__photo{aspect-ratio: 16/10}
+.heroVideo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transform: scale(1.02);
+}
+.videoShade{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%),
+    radial-gradient(900px 450px at 80% 10%, rgba(251,191,36,.14), transparent 60%);
+}
+/* desktop sticky booking bar */
+.topbar{
+  position:fixed;
+  left:18px; right:18px; top:72px;
+  z-index:45;
+  display:none;
+  justify-content:center;
+}
+.topbar .inner{
+  max-width:1120px; width:100%;
+  display:flex; gap:10px; align-items:center; justify-content:space-between;
+  padding:10px 12px;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(7,11,20,.55);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 60px rgba(0,0,0,.35);
+}
+.topbar .miniRow{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+@media(min-width:901px){
+  .topbar{display:flex}
+}
+
+/* --- polish upgrades --- */
+h1{letter-spacing:-.9px}
+h2{letter-spacing:-.35px}
+h3{letter-spacing:-.2px}
+.section{position:relative}
+.section:before{
+  content:"";
+  position:absolute;left:0;right:0;top:0;height:1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.10), transparent);
+  opacity:.55;
+}
+.section:first-of-type:before{display:none}
+/* subtle noise */
+body:before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+  opacity:.08;
+}
+/* callout */
+.callout{
+  border-radius:26px;
+  border:1px solid rgba(255,255,255,.12);
+  background:
+    radial-gradient(900px 500px at 20% 0%, rgba(45,212,191,.18), transparent 60%),
+    radial-gradient(700px 500px at 90% 0%, rgba(251,191,36,.14), transparent 60%),
+    rgba(255,255,255,.05);
+  box-shadow: var(--shadow);
+  padding:18px;
+}
+.callout .row{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.callout .big{
+  font-weight:950;
+  font-size:22px;
+  letter-spacing:-.3px;
+}
+/* checklist */
+.checklist{display:grid;gap:10px;margin-top:14px}
+.check{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:12px 14px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.05);
+}
+.check .dot{
+  width:18px;height:18px;border-radius:999px;flex:0 0 auto;
+  background: linear-gradient(135deg, rgba(45,212,191,.9), rgba(251,191,36,.8));
+  box-shadow: 0 0 0 4px rgba(255,255,255,.06);
+  margin-top:2px;
+}
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .reveal{transition:none !important; transform:none !important}
+  .reveal.in{opacity:1}
+  .gallery img, .btn, .thumbs button{transition:none !important}
+}
+
+/* reviews UI */
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:8px 10px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(45,212,191,.12);
+  font-weight:950;font-size:12px;
+}
+.badge2{background: rgba(251,191,36,.12)}
+.stars{margin-top:10px}
+.stars span:first-child{
+  letter-spacing:2px;
+  font-weight:950;
+}
+/* lighten card shadows slightly for readability */
+.card{box-shadow: 0 16px 46px rgba(0,0,0,.38)}
+/* to top */
+.toTop{
+  position:fixed; right:16px; bottom:84px; z-index:65;
+  width:44px; height:44px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(7,11,20,.55);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+  font-weight:950;
+  cursor:pointer;
+  opacity:0;
+  transform: translateY(8px);
+  transition: opacity .2s ease, transform .2s ease, background .12s ease;
+}
+.toTop.show{opacity:1; transform: translateY(0)}
+.toTop:hover{background: rgba(255,255,255,.10)}
+@media(max-width:900px){
+  .toTop{bottom:124px}
+}
+
+
+/* desktop quick actions */
+.quickdesk{
+  position:fixed; right:16px; bottom:16px; z-index:70;
+  display:none; gap:10px; flex-direction:column;
+}
+@media(min-width:901px){
+  .quickdesk{display:flex}
+}
+
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="#top">Villa Manevi</a>
+      <div class="nav__links">
+        <a href="#highlights">Акценти</a>
+        <a href="#value">Предимства</a>
+        <a href="#gallery">Снимки</a>
+        <a href="#about">За вилата</a>
+        <a href="#amenities">Удобства</a>
+        <a href="#location">Локация</a>
+        <a href="#rules">Правила</a>
+        <a href="#faq">FAQ</a>
+        <a href="#reviews">Отзиви</a>
+        <a class="iconlink" href="https://www.instagram.com/villa_manevi/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a class="iconlink" href="https://www.facebook.com/villamanevi" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="topbar" aria-label="Бързи действия (desktop)">
+    <div class="inner">
+      <div class="miniRow">
+        <span class="small" style="font-weight:950;color:rgba(238,242,255,.92)">Villa Manevi</span>
+        <span class="small">• Яворница, Петрич</span>
+        <span class="small">• 📞 087 872 2890</span>
+      </div>
+      <div class="miniRow">
+        <a class="btn btn--soft" href="https://maps.app.goo.gl/oYWRjXZAnoitmb1DA" target="_blank" rel="noopener">Навигация</a>
+        <a class="btn btn--primary" href="https://www.booking.com/hotel/bg/villa-manevi.html" target="_blank" rel="noopener">Провери наличност</a>
+      </div>
+    </div>
+  </div>
+
+  <header id="top" class="hero reveal">
+    <div class="container hero__grid">
+      <div>
+        <span class="pill">с. Яворница · община Петрич</span>
+        <h1>Villa Manevi</h1>
+        <p class="lead">Вила с басейн, двор и планинска гледка — идеална за големи компании, семейни събирания и празници.</p>
+
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn--primary" href="https://www.booking.com/hotel/bg/villa-manevi.html" target="_blank" rel="noopener">Провери наличност</a>
+          <a class="btn btn--soft" href="#contact">Свържи се</a>
+</div>
+
+        <div class="hero__meta">
+          <span class="chip">⭐ <b>Google</b> 4.9/5</span>
+          <span class="chip">🏷️ <b>Booking</b> 9.2/10</span>
+          <span class="chip">📞 <b>087 872 2890</b></span>
+        </div>
+
+        <div class="kv">
+          <div class="item"><div class="n">7</div><div class="t">спални</div></div>
+          <div class="item"><div class="n">6</div><div class="t">бани</div></div>
+          <div class="item"><div class="n">🏊 Басейн</div><div class="t">сезонен</div></div>
+          <div class="item"><div class="n">🔥 Каминa</div><div class="t">зони за отдих</div></div>
+        </div>
+      </div>
+
+      <div class="hero__media">
+        <div class="hero__photo">
+          <video class="heroVideo" src="assets/hero.mp4" autoplay muted loop playsinline poster="images/hero.jpg"></video>
+          <div class="videoShade" aria-hidden="true"></div>
+          <div class="overlay">
+            <div class="mini">
+              <div style="font-weight:950">Резервации</div>
+              <div class="small" style="margin-top:4px">Тел: <span id="phoneTop">087 872 2890</span></div>
+            </div>
+            <div class="mini">
+              <div style="font-weight:950">Социални</div>
+              <div class="small" style="margin-top:4px">
+                <a href="https://www.instagram.com/villa_manevi/" target="_blank" rel="noopener">Instagram</a> ·
+                <a href="https://www.facebook.com/villamanevi" target="_blank" rel="noopener">Facebook</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="thumbs" aria-label="Бърза галерия">
+          <button type="button" class="thumb" data-src="images/01.jpg" aria-label="Отвори снимка 1"><img src="images/01.jpg" alt="Екстериор 1"></button>
+          <button type="button" class="thumb" data-src="images/02.jpg" aria-label="Отвори снимка 2"><img src="images/02.jpg" alt="Екстериор 2"></button>
+          <button type="button" class="thumb" data-src="images/03.jpg" aria-label="Отвори снимка 3"><img src="images/03.jpg" alt="Екстериор 3"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="highlights" class="section reveal">
+      <div class="container">
+        <h2>Акценти</h2>
+        <p class="small max80">Най-важното за 10 секунди — удобства и атмосфера, които правят престоя специален.</p>
+        <div class="cards">
+          <div class="card">
+            <div class="title">🏊 Басейн и двор</div>
+            <div class="small">Сезонен открит басейн, шезлонги и просторни външни зони.</div>
+          </div>
+          <div class="card">
+            <div class="title">🔥 Каминa и уют</div>
+            <div class="small">Топла атмосфера за зимни вечери и събирания с приятели.</div>
+          </div>
+          <div class="card">
+            <div class="title">🎉 Подходяща за събития</div>
+            <div class="small">Просторни общи помещения и места за празници и поводи.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="value" class="section reveal">
+      <div class="container">
+        <h2>Какво получаваш</h2>
+        <p class="small max80">Комфорт, пространство и атмосфера — всичко в едно място за почивка или празник.</p>
+
+        <div class="checklist">
+          <div class="check"><span class="dot"></span><div><b>Простор за групи</b><div class="small">Подходяща за големи компании и събирания.</div></div></div>
+          <div class="check"><span class="dot"></span><div><b>Басейн и двор</b><div class="small">Външни зони за релакс, шезлонги и време на открито.</div></div></div>
+          <div class="check"><span class="dot"></span><div><b>Уют през зимата</b><div class="small">Каминa и топла атмосфера за студените вечери.</div></div></div>
+          <div class="check"><span class="dot"></span><div><b>Бърза резервация</b><div class="small">Провери наличност и условия онлайн или се обади.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="gallery" class="section section--alt reveal">
+      <div class="container">
+        <h2>Снимки</h2>
+        <p class="small max80">Избери категория и кликни върху снимка за голям размер.</p>
+
+        <div class="galleryTabs" id="tabs"></div>
+        <div class="grid gallery" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section id="about" class="section reveal">
+      <div class="container">
+        <h2>За вилата</h2>
+        <p class="small max80">Идеална за големи компании, семейни събирания и празници – с просторни общи помещения, удобни зони за отдих и приятни външни пространства.</p>
+
+        <div class="cards">
+          <div class="card card--soft"><div class="title">🛏️ Настаняване</div><div class="small">7 спални · 6 бани</div></div>
+          <div class="card card--soft"><div class="title">🍽️ Кухня</div><div class="small">Оборудвана кухня за самостоятелен престой</div></div>
+          <div class="card card--soft"><div class="title">🌄 Гледки</div><div class="small">Тераса и планинска атмосфера</div></div>
+        </div>
+
+        <div class="cards" style="margin-top:12px">
+          <div class="card"><div class="title">🔥 Зони за отдих</div><div class="small">Каминa, кътове за почивка и приятна атмосфера през всички сезони.</div></div>
+          <div class="card"><div class="title">🐾 Домашни любимци</div><div class="small">По условия (вижте правилата в Booking при резервация).</div></div>
+          <div class="card"><div class="title">📌 Политики</div><div class="small">Часове и правила са описани в секцията „Правила на къщата“ по-долу.</div></div>
+        </div>
+
+        <p class="small" style="margin-top:12px">
+          <a class="btn btn--ghost" href="https://www.booking.com/hotel/bg/villa-manevi.html" target="_blank" rel="noopener">Виж условия в Booking</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="amenities" class="section section--alt reveal">
+      <div class="container">
+        <h2>Удобства</h2>
+        <p class="small max80">Подбрани удобства — за комфорт през всички сезони.</p>
+        <div class="cards">
+          <div class="card"><div class="title">📶 Wi-Fi</div><div class="small">Интернет за работа и забавление</div></div>
+          <div class="card"><div class="title">🚗 Паркинг</div><div class="small">Удобно паркиране на място</div></div>
+          <div class="card"><div class="title">🔥 BBQ</div><div class="small">Зона за барбекю и двор</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="location" class="section reveal">
+      <div class="container">
+        <h2>Локация</h2>
+        <p class="small max80">с. Яворница, община Петрич. Лесна ориентация и бърз достъп чрез Google Maps.</p>
+        <div class="mapwrap">
+          <iframe title="Villa Manevi - карта" src="https://www.google.com/maps?q=Villa%20Manevi%20Yavornitsa%20Petrich&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <p class="small" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn--ghost" href="https://maps.app.goo.gl/oYWRjXZAnoitmb1DA" target="_blank" rel="noopener">Отвори в Google Maps</a>
+          <button class="btn btn--soft" id="copyLink">Копирай линк</button>
+        </p>
+      </div>
+    </section>
+
+        <section id="rules" class="section section--alt reveal">
+      <div class="container">
+        <h2>Правила на къщата</h2>
+        <p class="small max80">Моля, прегледайте основните правила преди престоя си.</p>
+
+        <div class="cards">
+          <div class="card">
+            <div class="title">⏰ Настаняване</div>
+            <div class="small">
+              • Check-in: от 13:00 до 18:00<br/>
+              • Моля, уведомете предварително за часа на пристигане.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="title">🚪 Напускане</div>
+            <div class="small">
+              • Check-out: от 10:00 до 12:00
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="title">❌ Анулации</div>
+            <div class="small">
+              • Политиките за анулация и предплащане зависят от типа настаняване.<br/>
+              • Проверете условията при избора си в Booking.
+            </div>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="title">💥 Щети</div>
+            <div class="small">
+              • При щети може да бъде удържана сума до 200 лв. след напускане.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="title">👨‍👩‍👧 Деца и легла</div>
+            <div class="small">
+              • Деца от всички възрасти са добре дошли.<br/>
+              • Бебешки кошарки и допълнителни легла не се предлагат.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="title">🚭 Пушене</div>
+            <div class="small">
+              • Пушенето не е разрешено в имота.
+            </div>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="title">🐾 Домашни любимци</div>
+            <div class="small">
+              • Разрешени без допълнително заплащане.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="title">💳 Плащане</div>
+            <div class="small">
+              • Booking.com приема плащането от името на имота.<br/>
+              • Носете кеш за допълнителни разходи на място.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="title">🔞 Възраст</div>
+            <div class="small">
+              • Няма възрастово ограничение за настаняване.
+            </div>
+          </div>
+        </div>
+
+        <p class="small" style="margin-top:12px">
+          За най-актуалните условия винаги проверявайте страницата в Booking.
+        </p>
+      </div>
+    </section>
+
+    <section id="faq" class="section section--alt reveal">
+      <div class="container">
+        <h2>FAQ</h2>
+        <p class="small max80">Най-често задавани въпроси. Ако не намираш отговор — пиши в Instagram или се обади.</p>
+
+        <div class="faq">
+          <details>
+            <summary>За колко човека е подходяща вилата? <span class="chev">⌄</span></summary>
+            <div class="answer">Подходяща е за големи компании и семейства. За точен капацитет и разпределение — вижте страницата в Booking или се свържете по телефона.</div>
+          </details>
+          <details>
+            <summary>Има ли басейн и как работи сезонно? <span class="chev">⌄</span></summary>
+            <div class="answer">Има сезонен открит басейн. Периодът на работа е според сезона и условията — най-точно е да се провери при резервация.</div>
+          </details>
+          <details>
+            <summary>Може ли с домашни любимци? <span class="chev">⌄</span></summary>
+            <div class="answer">По условия. Проверете актуалните правила в Booking или ни пишете/обадете се.</div>
+          </details>
+          <details>
+            <summary>Как да направя резервация? <span class="chev">⌄</span></summary>
+            <div class="answer">Най-лесно през Booking (бутон „Провери наличност“) или директно по телефона.</div>
+          </details>
+        </div>
+
+        <p class="small" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn--primary" href="https://www.booking.com/hotel/bg/villa-manevi.html" target="_blank" rel="noopener">Провери наличност</a>
+          <a class="btn btn--soft" href="tel:0878722890">Обади се</a>
+        </p>
+      </div>
+    </section>
+
+        <section id="reviews" class="section reveal">
+      <div class="container">
+        <h2>Отзиви</h2>
+        <p class="small max80">Бърз поглед към оценките. За най-актуални отзиви — вижте линковете.</p>
+
+        <div class="cards">
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div>
+                <div style="font-weight:950;font-size:26px;letter-spacing:-.3px">4.9 / 5</div>
+                <div class="small">Google Reviews · 35 отзива</div>
+              </div>
+              <span class="badge">Топ оценка</span>
+            </div>
+            <div class="stars" aria-label="5 звезди">
+              <span>★★★★★</span>
+              <span class="small" style="margin-left:8px">много висока удовлетвореност</span>
+            </div>
+            <div class="small" style="margin-top:10px;line-height:1.7">
+              Често се споменават: чистота, атмосфера, удобства и отношение.
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div>
+                <div style="font-weight:950;font-size:26px;letter-spacing:-.3px">9.2 / 10</div>
+                <div class="small">Booking · 4 отзива</div>
+              </div>
+              <span class="badge badge2">Отлично</span>
+            </div>
+            <div class="stars" aria-label="10/10">
+              <span>★★★★☆</span>
+              <span class="small" style="margin-left:8px">силна оценка</span>
+            </div>
+            <div class="small" style="margin-top:10px;line-height:1.7">
+              Акцент: простор и удобство за големи компании и поводи.
+            </div>
+          </div>
+
+          <div class="card card--soft">
+            <div class="title">Бързи линкове</div>
+            <div class="small" style="margin-top:10px;line-height:1.9">
+              • <a href="https://www.booking.com/hotel/bg/villa-manevi.html" target="_blank" rel="noopener">Отзиви в Booking</a><br/>
+              • <a href="https://www.google.com/search?q=Villa+Manevi+Reviews&rldimm=11908908418090401681&tbm=lcl#lkt=LocalPoiReviews" target="_blank" rel="noopener">Отзиви в Google</a>
+            </div>
+            <div class="small" style="margin-top:10px;opacity:.85">
+              * Рейтингите се обновяват постоянно.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section id="contact" class="section reveal">
+      <div class="container">
+        <h2>Контакт</h2>
+        <p class="small max80">Свържи се директно или провери наличностите онлайн.</p>
+
+        <div class="cards">
+          <div class="card">
+            <div class="title">Телефон</div>
+            <div style="font-weight:950;font-size:20px;margin-top:6px">087 872 2890</div>
+            <div class="small" style="margin-top:10px">Натисни, за да копираш номера.</div>
+            <button class="btn btn--primary" id="copyPhone" style="margin-top:12px">Копирай телефон</button>
+            <div id="msg" class="small" style="margin-top:10px"></div>
+          </div>
+
+          <div class="card">
+            <div class="title">Резервации</div>
+            <div class="small" style="margin-top:10px;line-height:1.9">Провери наличност и цени:</div>
+            <a class="btn btn--primary" href="https://www.booking.com/hotel/bg/villa-manevi.html" target="_blank" rel="noopener" style="margin-top:12px">Към Booking</a>
+            <a class="btn btn--ghost" href="https://maps.app.goo.gl/oYWRjXZAnoitmb1DA" target="_blank" rel="noopener" style="margin-top:12px">Навигация</a>
+          </div>
+
+          <div class="card">
+            <div class="title">Социални мрежи</div>
+            <div class="small" style="margin-top:10px;line-height:1.9">
+              • <a href="https://www.instagram.com/villa_manevi/" target="_blank" rel="noopener">Instagram: @villa_manevi</a><br/>
+              • <a href="https://www.facebook.com/villamanevi" target="_blank" rel="noopener">Facebook: Villa Manevi</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section section--alt reveal">
+      <div class="container">
+        <div class="callout">
+          <div class="row">
+            <div>
+              <div class="big">Готови ли сте за следващата ви почивка?</div>
+              <div class="small" style="margin-top:6px">Проверете наличностите или се свържете директно за въпроси.</div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn--primary" href="https://www.booking.com/hotel/bg/villa-manevi.html" target="_blank" rel="noopener">Провери наличност</a>
+              <a class="btn btn--soft" href="tel:0878722890">Обади се</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <footer class="footer">
+      <div class="container row">
+        <p class="small">© <span id="year"></span> Villa Manevi</p>
+        <p class="small">
+          <a href="https://www.instagram.com/villa_manevi/" target="_blank" rel="noopener">Instagram</a> ·
+          <a href="https://www.facebook.com/villamanevi" target="_blank" rel="noopener">Facebook</a> ·
+          <a href="https://www.booking.com/hotel/bg/villa-manevi.html" target="_blank" rel="noopener">Booking</a>
+        </p>
+      </div>
+    </footer>
+  </main>
+
+
+  <div class="quickdesk" aria-label="Бързи действия (desktop)">
+    <a class="btn btn--primary" href="tel:0878722890">Обади се</a>
+    <a class="btn btn--soft" href="https://maps.app.goo.gl/oYWRjXZAnoitmb1DA" target="_blank" rel="noopener">Навигация</a>
+  </div>
+
+
+
+  <button id="toTop" class="toTop" aria-label="Нагоре">↑</button>
+
+
+  <div class="actionbar" aria-label="Бързи действия">
+    <a class="btn btn--primary" href="tel:0878722890">Обади се</a>
+    <a class="btn btn--soft" href="https://www.booking.com/hotel/bg/villa-manevi.html" target="_blank" rel="noopener">Резервирай</a>
+  </div>
+
+  <div id="lightbox" aria-hidden="true">
+    <button class="close" id="lbClose" aria-label="Затвори">✕</button>
+    <img id="lbImg" alt="Голяма снимка" />
+  </div>
+
+  <script>
+    // year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // copy helpers
+    const PHONE = "087 872 2890";
+    const MAPS_LINK = "https://maps.app.goo.gl/oYWRjXZAnoitmb1DA";
+
+    async function copyText(t){
+      try{ await navigator.clipboard.writeText(t); return true; }
+      catch{ return false; }
+    }
+
+    const msg = document.getElementById("msg");
+    document.getElementById("copyPhone").addEventListener("click", async ()=>{
+      const ok = await copyText(PHONE);
+      msg.textContent = ok ? "Телефонът е копиран ✅" : ("Копирай ръчно: " + PHONE);
+    });
+
+    const copyLinkBtn = document.getElementById("copyLink");
+    if(copyLinkBtn){
+      copyLinkBtn.addEventListener("click", async ()=>{
+        const ok = await copyText(MAPS_LINK);
+        copyLinkBtn.textContent = ok ? "Копирано ✅" : "Не успя";
+        setTimeout(()=> copyLinkBtn.textContent = "Копирай линк", 1400);
+      });
+    }
+
+    // Gallery tabs + data (images/)
+    const data = {
+      "Екстериор": ["images/01.jpg", "images/02.jpg", "images/03.jpg", "images/04.jpg", "images/05.jpg", "images/06.jpg", "images/07.jpg", "images/08.jpg", "images/09.jpg", "images/10.jpg"],
+      "Общи части и хол": ["images/int-001.jpg", "images/int-002.jpg", "images/int-003.jpg", "images/int-004.jpg", "images/int-005.jpg", "images/int-006.jpg", "images/int-007.jpg", "images/int-008.jpg"],
+      "Кухня": ["images/int-009.jpg","images/int-010.jpg"],
+      "Спални": ["images/int-011.jpg", "images/int-012.jpg", "images/int-013.jpg", "images/int-014.jpg", "images/int-015.jpg", "images/int-016.jpg", "images/int-017.jpg", "images/int-018.jpg", "images/int-019.jpg", "images/int-020.jpg"],
+      "Бани": ["images/int-021.jpg","images/int-022.jpg","images/int-023.jpg","images/int-024.jpg"],
+      "Детски кът": ["images/int-025.jpg"],
+      "Зала и атмосфера": ["images/int-026.jpg","images/int-027.jpg","images/int-028.jpg","images/int-029.jpg"],
+    };
+
+    const tabsEl = document.getElementById("tabs");
+    const gridEl = document.getElementById("galleryGrid");
+
+    function renderTab(name, active){
+      const b = document.createElement("button");
+      b.className = "tab" + (active ? " active" : "");
+      b.type = "button";
+      b.textContent = name;
+      b.addEventListener("click", ()=> select(name));
+      return b;
+    }
+
+    function renderGrid(list){
+      gridEl.innerHTML = "";
+      list.forEach(src=>{
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.src = src;
+        img.alt = "Villa Manevi";
+        img.addEventListener("click", ()=> openLb(src));
+        gridEl.appendChild(img);
+      });
+    }
+
+    function select(name){
+      tabsEl.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+      [...tabsEl.children].find(x=>x.textContent===name)?.classList.add("active");
+      renderGrid(data[name] || []);
+    }
+
+    // init tabs
+    const keys = Object.keys(data);
+    keys.forEach((k, idx)=> tabsEl.appendChild(renderTab(k, idx===0)));
+    renderGrid(data[keys[0]]);
+
+    // lightbox
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const closeBtn = document.getElementById("lbClose");
+    function closeLb(){ lb.classList.remove("open"); lb.setAttribute("aria-hidden","true"); lbImg.src=""; }
+    function openLb(src){ lbImg.src = src; lb.classList.add("open"); lb.setAttribute("aria-hidden","false"); }
+    closeBtn.addEventListener("click", closeLb);
+    lb.addEventListener("click", (e)=>{ if(e.target===lb) closeLb(); });
+    document.addEventListener("keydown", (e)=>{ if(e.key==="Escape") closeLb(); });
+
+    // hero thumbs
+    document.querySelectorAll(".thumb").forEach(b=>{
+      b.addEventListener("click", ()=> openLb(b.dataset.src));
+    });
+
+    // reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add("in");
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll(".reveal").forEach(el=> io.observe(el));
+      // Pause hero video when out of view (performance)
+    document.addEventListener("visibilitychange", ()=>{
+      const v = document.querySelector(".heroVideo");
+      if(!v) return;
+      if(document.hidden) v.pause();
+      else v.play().catch(()=>{});
+    });
+
+    const heroVideo = document.querySelector(".heroVideo");
+    if(heroVideo){
+      const heroSection = document.getElementById("top");
+      const ioVid = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            heroVideo.play().catch(()=>{});
+          } else {
+            heroVideo.pause();
+          }
+        });
+      }, {threshold: 0.25});
+      ioVid.observe(heroSection);
+    }
+  </script>
+</body>
